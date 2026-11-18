@@ -8,12 +8,13 @@ import (
 	// DRP "github.com/fbaube/datarepo"
 	DRS "github.com/fbaube/datarepo/sqlite"
 	"github.com/fbaube/cnty"
-	L "github.com/fbaube/mlog" // Brings in global var L
 	"github.com/fbaube/m5db"
+	L "github.com/fbaube/mlog" 
 )
 
 // SimpleRepo is stored in struct [appenv].
-func ImportBatchIntoDB(pSR *DRS.SqliteRepo, InputContentities []*cnty.Contentity) error {
+func ImportBatchIntoDB(pSR *DRS.SqliteRepo,
+     InputContentities []*cnty.Contentity) error {
 
 	var err, e error
 	L.L.Info("Starting import batch...")

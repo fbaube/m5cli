@@ -51,12 +51,12 @@ func (env *XmlAppEnv) Exec() error {
 	   L.L.Error("File reading failed: %s", e01)
 	   return fmt.Errorf("exec.filereading: %w", e01)
 	}
-	InitContentityDebugFiles(env.AllCntys, env.cfg.b.TotalTextal)
+	InitContentityDebugFiles(env.AllContentities, env.cfg.b.TotalTextal)
 	
 	// ==============================
 	//  2) EXECUTE CONTENTITY STAGES 
 	// ==============================
-	e02 := step2_do_contentity_stages(env.AllCntys)
+	e02 := step2_do_contentity_stages(env.AllContentities)
 	if e02 != nil {
 	   L.L.Error("Exec stages failed: %s", e02)
 	   return fmt.Errorf("exec.execstages: %w", e02)
@@ -66,7 +66,7 @@ func (env *XmlAppEnv) Exec() error {
 	//  3) LINK INTRA-FILE AND
 	//    INTER-FILE REFERENCES
 	// =========================
-	e03 := step3_link_references(env.AllCntys)
+	e03 := step3_link_references(env.AllContentities)
 	if e03 != nil {
 	   L.L.Error("Ref linking failed: %s", e03)
 	   return fmt.Errorf("exec.reflinking: %w", e03)
@@ -107,7 +107,7 @@ func (env *XmlAppEnv) Exec() error {
 		//  WITH THE IMPORT
 		// =================
 		importError := exec.ImportBatchIntoDB(
-			pSR /* env.SimpleRepo */, env.AllCntys)
+			pSR /* env.SimpleRepo */, env.AllContentities)
 		if importError != nil {
 			L.L.Error("exec.ImportBatchIntoDB failed: %w", importError)
 		}

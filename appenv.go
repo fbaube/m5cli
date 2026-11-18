@@ -85,7 +85,7 @@ func (cfg *XmlAppCfg) newXmlAppEnv() (*XmlAppEnv, error) {
 	// =================================
 	// A relative filepath is OK
 	if cfg.p.sOutdir != "" {
-	   pOF := FU.NewFSObject(cfg.p.sOutdir) // CA.Out.RelFilePath)
+	   pOF := FU.NewFSObject(cfg.p.sOutdir, nil) // CA.Out.RelFilePath)
 	   env.Outdir = *pOF
 	   if pOF.HasError() {
 		return nil, errors.New("xould not process output file argument")
