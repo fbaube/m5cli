@@ -7,6 +7,7 @@ import (
 	"database/sql"
 	// DRP "github.com/fbaube/datarepo"
 	DRS "github.com/fbaube/datarepo/sqlite"
+	"github.com/fbaube/nork"
 	"github.com/fbaube/cnty"
 	"github.com/fbaube/m5db"
 	L "github.com/fbaube/mlog" 
@@ -54,7 +55,7 @@ func ImportBatchIntoDB(pSR *DRS.SqliteRepo,
 	for _, pMCF := range InputContentities {
 		// Prepare a DB record for the File
 		pMCF.T_Imp = timeNow
-		pMCF.Idx_Inbatch = newInbatchID
+		pMCF.Udx_Inbatch = nork.NewTabledUUIDv7("INB")
 		var newCtyID int
 		// newCtyID, e = DRP.DoInsertGeneric(pSR, &pMCF.ContentityRow)
 		newCtyID, e = pSR.EngineUnique(

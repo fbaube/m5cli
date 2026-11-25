@@ -62,7 +62,7 @@ func CLI(args []string) error {
 	   if err := recover(); err != nil {
 		fmt.Fprintf(os.Stderr,
 			"Panic recovery stack dump: %#v \n", err)
-		println("STACK DUMP:")
+		println("CLI STACK DUMP:")
 		debug.PrintStack()
 		}
 	}()
