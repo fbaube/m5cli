@@ -82,7 +82,7 @@ func DoSamples() {
 
 	// Dump out what a ContentityRow looks like in the DB
 	var cntro = new(m5db.ContentityRow)
-	var cptrs = m5db.ColumnPtrsFuncCNT(cntro, true)
+	var cptrs = m5db.ColumnPtrsFuncCNT(cntro)
 	L.L.Info("ContentityRow datarepo/TableDetails:")
 	L.L.Info("\t instance types: cntRow<%T> colPtrs <%T>", cntro, cptrs)
 	for iii, ppp := range cptrs {
