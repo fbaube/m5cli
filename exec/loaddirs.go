@@ -33,7 +33,7 @@ func LoadFSOsIntoContentityFSs(inFSOs []*FU.FSObject) ([]*cnty.ContentityFS) {
      	 // If the FSO already has an error, copy it into an
 	 // empty ContentityFS and skip further processing.
          if pFso.HasError() {
-	 // tmp, _ := cnty.NewContentityFS(pFso.FPs.CreatPath(), nil)
+	 // tmp, _ := cnty.NewContentityFS(pFso.Filepaths.CreatPath(), nil)
 	    CFSs = append(CFSs, nil) // tmp) 
             continue
          }
@@ -42,8 +42,8 @@ func LoadFSOsIntoContentityFSs(inFSOs []*FU.FSObject) ([]*cnty.ContentityFS) {
 	 // -------------------
 	 // AbsFP might be more reliable, but use 
 	 // RelFPbecause we will be using [os.Root]. 
-	 path = pFso.FPs.RelFP
-	 L.L.Info("InDir[%d]: %s", iFso, path) // FIXME pFso.FPs.CreatPath()) 
+	 path = pFso.Filepaths.RelFP
+	 L.L.Info("InDir[%d]: %s", iFso, path) // FIXME pFso.Filepaths.CreatPath()) 
 	 var e error
 	 // --------
 	 //  Create

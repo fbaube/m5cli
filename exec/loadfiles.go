@@ -27,7 +27,7 @@ func LoadFSOsIntoContentities(inFSOs []*FU.FSObject) ([]*cnty.Contentity) {
      for iFso, pFso := range inFSOs {
      	 // If the FSO already has an error, skip it.
 	 if pFso.HasError() {
-            Cntys = append(Cntys, nil) // cnty.NewContentity(pFso.FPs.CreatPath()))
+            Cntys = append(Cntys, nil) // cnty.NewContentity(pFso.Filepaths.CreatPath()))
             continue
 	 }
 	 // -------------------
@@ -36,13 +36,13 @@ func LoadFSOsIntoContentities(inFSOs []*FU.FSObject) ([]*cnty.Contentity) {
      	 // Use Rel.FP here, not Abs.FP, cos of
 	 // use of stdlib when checking path. 
 	 // 2026.05 Change to Abs.FP as more reliable.
-     	 path = pFso.FPs.AbsFP
+     	 path = pFso.Filepaths.AbsFP
 	 L.L.Info("InFile[%d]: %s", iFso, path)
-	 pPE := new(os.PathError{Path:pFso.FPs.CreatPath()})
+	 pPE := new(os.PathError{Path:pFso.Filepaths.CreFP()})
 	 // --------
          //  Create
          // --------
-	 pCnty = cnty.NewContentity(pFso.FPs.RelFP)
+	 pCnty = cnty.NewContentity(pFso.Filepaths.RelFP)
 	 // Error? 
 	 if pCnty.HasError() {
 	    	pPE.Op = "loadfiles:newconty"
