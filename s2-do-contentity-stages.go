@@ -29,13 +29,13 @@ func step2_do_contentity_stages(InfileContentities []*cnty.Contentity) error {
 
 	for ii, cty := range InfileContentities {
 		// Skip directories entirely
-		if cty.FSO.FPs.IsDir {
+		if cty.FSO.Flags.IsDir() {
 			continue
 		}
 		// If we still have symlinks here, note it
-		if cty.FSO.FPs.IsDirlike {
+		if cty.FSO.Flags.IsDirlike() {
 		   	L.L.Warning("execstages: got symlink: " +
-				cty.FSO.FPs.AbsFP)
+				cty.FSO.Filepaths.AbsFP)
                         continue
                 }
 		// Complain loudly if the contentity type is unidentified
@@ -45,7 +45,7 @@ func step2_do_contentity_stages(InfileContentities []*cnty.Contentity) error {
 		var dsp string
 		L.L.SetCategory(fmt.Sprintf("%02d", ii))
 		dsp = fmt.Sprintf("[F%02d] %s", ii,
-		      	SU.Tildotted(cty.FSO.FPs.AbsFP))
+		      	SU.Tildotted(cty.FSO.Filepaths.AbsFP))
 		L.L.Info(SU.Cyanbg(SU.Wfg(dsp)))
 		var rawlen int
 		if cty.FSO.TypedRaw != nil {
@@ -67,7 +67,7 @@ func step2_do_contentity_stages(InfileContentities []*cnty.Contentity) error {
 				 "%s \n" +
 				 "================", string(jsonOut))
 		*/
-		jsonOutFilename := cty.FSO.FPs.AbsFP + ".tmp.json"
+		jsonOutFilename := cty.FSO.Filepaths.AbsFP + ".tmp.json"
 		errr := os.WriteFile(jsonOutFilename, jsonOut, 0644)
 		if errr != nil {
 			panic("os.WriteFile json: " + jsonOutFilename)

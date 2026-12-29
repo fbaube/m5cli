@@ -84,7 +84,7 @@ func step1_read_files(pIPO *InputPathObjex) error {
 		        if !pC.HasError() {
 			   L.L.Okay("InFile[%02d] len:%d RawTp:%s : %s",
 				i, len(pC.FSO.Raw), pC.RawType(),
-				pC.FSO.FPs.ShortFP)
+				pC.FSO.Filepaths.DispFP())
 			/* if pCty.RawType() == SU.Raw_type_UNK ||
 			      pCty.RawType() ==  "" { {
 				s := fmt.Sprintf("INfile[%d]: [%d] %s %s",
@@ -136,17 +136,17 @@ func step1_read_files(pIPO *InputPathObjex) error {
 		   	L.L.Error("[%02d] %s", ii, cty.Error())
 		} else if cty == nil {
 			panic("NIL CNTY ?!") // L.L.Okay("[%02d]  nil", ii)
-		} else if cty.FSO.FPs.IsDir {
-			L.L.Okay("[%02d]  DIR \t\t%s", ii, cty.FSO.FPs.ShortFP)
+		} else if cty.FSO.Flags.IsDir() {
+			L.L.Okay("[%02d]  DIR \t\t%s", ii, cty.FSO.Filepaths.DispFP())
 		} else if cty.ContentAnalysis == nil {
 			L.L.Okay("[%02d]  nilContentAnalysis \t%s",
-				ii,  cty.FSO.FPs.ShortFP)
+				ii,  cty.FSO.Filepaths.DispFP())
 		} else { 
 			mt := cty.MType
 			if mt == "" {
 				mt = "(nil MType)"
 			}
-			L.L.Okay("[%02d]  %s \t%s", ii, mt, cty.FSO.FPs.ShortFP)
+			L.L.Okay("[%02d]  %s \t%s", ii, mt, cty.FSO.Filepaths.DispFP())
 		}
 	}
 	return nil

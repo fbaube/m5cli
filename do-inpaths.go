@@ -80,7 +80,7 @@ func DoInpaths(inPaths []string) *InputPathObjex {
 	for i, path = range inPaths {
 	        L.L.Debug("doinpaths[%02d]: " + path, i)
         // This FSO will be created using an abs FP 
-		pFSO := FU.NewFSObject(path, nil)
+		pFSO := FU.NewFSObject(path)
 		inPathObjex = append(inPathObjex, pFSO)
 		// ERROR? 
 		if pFSO.HasError() {
@@ -96,7 +96,7 @@ func DoInpaths(inPaths []string) *InputPathObjex {
 	for i, pFSO = range inPathObjex {
 	        if pFSO.HasError() { continue }
         // Here we try to get it rel to CWD or home dir
-		path = SU.Tildotted(pFSO.FPs.AbsFP)
+		path = SU.Tildotted(pFSO.Filepaths.AbsFP)
 		var msg, sNote string
 		msg = fmt.Sprintf("[%d]<%s>", i, path)
 
@@ -126,7 +126,7 @@ func DoInpaths(inPaths []string) *InputPathObjex {
 		     pIPO.NamedMiscFSOs = append(pIPO.NamedMiscFSOs, pFSO)
 		     sNote = "[TODO: check CLI symlink flag]"
 		 }
-		L.L.Info(msg + ": " + string(pFSO.FSO_type) + sNote)
+		L.L.Info(msg + ": " + string(pFSO.Flags.FSOtype()) + sNote)
 	}
 	L.L.Info("DoInpaths OUT: " + pIPO.String())
 	L.L.Okay("Summary: Detected %d files, %d dirs, %d other",

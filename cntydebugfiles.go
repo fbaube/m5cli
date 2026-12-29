@@ -38,7 +38,7 @@ func InitContentityDebugFiles(InfileContentities []*cnty.Contentity, doTotalText
 
 		if !doTotalTextal { return }
 
-		fnm := cty.FSO.FPs.AbsFP
+		fnm := cty.FSO.Filepaths.AbsFP
 		if len(InfileContentities) == 1 {
 			fnm = "./debug"
 		}
