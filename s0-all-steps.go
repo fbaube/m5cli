@@ -3,6 +3,7 @@ package m5cli
 import (
 	"fmt"
 	"os"
+    "runtime/debug"
 	
 	DRS "github.com/fbaube/datarepo/sqlite"
 	"github.com/fbaube/m5cli/exec"
@@ -110,6 +111,8 @@ func (env *XmlAppEnv) Exec() error {
 			pSR /* env.SimpleRepo */, env.AllContentities)
 		if importError != nil {
 			L.L.Error("exec.ImportBatchIntoDB failed: %w", importError)
+            // STACK DUMP
+            debug.PrintStack()
 		}
 		pSR.CloseLogWriter()
 		pSR.Flush()

@@ -43,8 +43,8 @@ func ImportBatchIntoDB(pSR *DRS.SqliteRepo,
 	// newInbatchID, e = DRP.DoInsertGeneric(pSR, pINB)
 	e = pSR.EngineUnique("Add", &newInbatchOID, pINB)
 	if e != nil {
-	     	println("DoImport: INSERT INBATCH failed")
-		return fmt.Errorf("Exec.DoImport.inbatch failed: %w", e)
+	   println("DoImport: INSERT INBATCH failed")
+	   return fmt.Errorf("Exec.DoImport.inbatch failed: %w", e)
 	}
 	println("DoImport: INSERT INBATCH ID:", newInbatchOID.String())
 	L.L.Okay("Exec.DoImport.inbatch: OK, ID: " + newInbatchOID.String())
